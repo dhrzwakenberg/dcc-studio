@@ -1,4 +1,4 @@
-// Decks van de gekozen drone: testen, buzzer, LED-ring, AI-deck camera en logwaarden volgen.
+// Deck diagnostics and live log values for the selected drone.
 
 let ctx = null;
 let current = null;           // naam van de gekozen drone

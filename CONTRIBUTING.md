@@ -1,11 +1,11 @@
 # Contributing to DCC Studio
 
-Use Ubuntu 24.04 LTS, Python 3.12 and the pip-based `.venv` in the [README](README.md). Use the Windows commands there for local development when needed. Course deployments are reviewed on Ubuntu.
+Use Ubuntu 24.04 LTS, Python 3.12 and the pip-based `.venv` in the [README](README.md). Use the Windows commands there for local development when needed. Course deployments are reviewed on Ubuntu. See the [shared DCC standards](https://github.com/dhrzwakenberg/drone-coding-challenge/blob/main/instructor/DCC-STANDARDS.md) for naming, documentation and review conventions.
 
 ## Issue workflow
 
 1. Agree on the problem, expected behavior and acceptance checks in one GitHub issue per logical change.
-2. Start one feature or fix branch per issue from the approved DCC Studio base. During the import, use `chore/initial-migration` and keep the `baseline-import` tag intact.
+2. Start one feature or fix branch per issue from the approved DCC Studio base. Keep the `baseline-import` tag as a historical reference and treat `upstream` as read-only.
 3. Make small commits that reviewers can validate independently. Preserve existing behavior unless the issue expressly changes it.
 4. Inspect the diff. Report the exact commands, environment, results and gaps. Run simulator checks before asking a human to validate a hardware path.
 5. A human reviews the work and decides whether to merge or release. Get approval for architecture changes, public API changes, safety-critical code, new frameworks and publication.

@@ -2,12 +2,12 @@
 
 | Component | Owns | Proposed boundary |
 | --- | --- | --- |
-| `dcc-studio` | Browser app, drone and simulator commands, Python editor and runner, authoritative lesson and checkpoint state when those are added | Publish versioned, curated context and explicit user actions. Studio validates every action at the point it is applied. |
-| `dcc-course` | Lessons, assignments, examples, learning outcomes and educational interactives | Use a course manifest from a pinned revision. Mark learner-facing sections separately from instructor materials and solutions. |
-| `dcc-buzz` | Character, animation, expressions and visual interaction | Accept host-owned events such as listening, thinking and celebrating. Keep character rendering independent of flight and model services. |
-| `dcc-buzz-brain` | Local inference, model selection, educational coaching and context retrieval | Consume a bounded read-only context and return text with validated coaching metadata. The host owns UI changes and student actions. |
+| [DCC Studio](https://github.com/dhrzwakenberg/dcc-studio) | Browser app, drone and simulator commands, Python editor and runner, authoritative lesson and checkpoint state when those are added | Publish versioned, curated context and explicit user actions. Studio validates every action at the point it is applied. |
+| [DCC Course](https://github.com/dhrzwakenberg/drone-coding-challenge) | Lessons, assignments, examples, learning outcomes and educational interactives | Use a course manifest from a pinned revision. Mark learner-facing sections separately from instructor materials and solutions. |
+| [DCC Buzz](https://github.com/dhrzwakenberg/dcc-buzz) | Character, animation, expressions and visual interaction | Accept host-owned events such as listening, thinking and celebrating. Keep character rendering independent of flight and model services. |
+| [DCC Buzz Brain](https://github.com/dhrzwakenberg/dcc-buzz-brain) | Local inference, model selection, educational coaching and context retrieval | Consume a bounded read-only context and return text with validated coaching metadata. The host owns UI changes and student actions. |
 
-This migration establishes the Studio baseline. The contracts in this table are design proposals for later issues. The current app starts locally using its existing Python dependencies. Course documents and examples can be packaged locally after their integration contract is approved. Design future optional adapters so Studio can start and keep working when their services are unavailable.
+On Studio's current main branch, the browser app, simulator and Python editor run locally. This table describes the proposed Studio boundaries for lessons and Buzz. [Buzz Playground](https://github.com/dhrzwakenberg/dcc-buzz) exercises the character API with simulated host events. [Buzz Brain Lab](https://github.com/dhrzwakenberg/dcc-buzz-brain) operates separately with the pinned character and can import approved course excerpts from a pinned revision. Future integration should keep Studio available when the optional services are unavailable.
 
 ## Student and flight authority
 

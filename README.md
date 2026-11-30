@@ -1,8 +1,21 @@
 # DCC Studio
 
-De lokale browserapp voor de Drone Coding Challenge. Bedien Crazyflie-drones, bekijk sensordata,
-verken een kamer en schrijf Python-scripts. Met de simulator kun je op dezelfde manier oefenen
-zonder Crazyradio of drone.
+De lokale browserapp voor Drone Coding Challenge. Bedien Crazyflie-drones, bekijk sensordata, breng een kamer in kaart en schrijf Python-scripts. Gebruik de simulator om zonder Crazyradio of drone te oefenen.
+
+## Binnen Drone Coding Challenge
+
+Drone Coding Challenge (DCC) leert beginners programmeren met de Bitcraze Crazyflie. Buzz is de leerassistent.
+
+| Onderdeel | Verantwoordelijkheid |
+| --- | --- |
+| [DCC Course](https://github.com/dhrzwakenberg/drone-coding-challenge) | Nederlandstalige lessen, opdrachten, voorbeelden, illustraties en docentmateriaal. |
+| **DCC Studio** | Lokale leer- en programmeeromgeving met simulator, Python-editor en dronebesturing. |
+| [DCC Buzz](https://github.com/dhrzwakenberg/dcc-buzz) | Buzz als browsercomponent, met animaties, expressies en Buzz Playground. |
+| [DCC Buzz Brain](https://github.com/dhrzwakenberg/dcc-buzz-brain) | Lokale gespreks- en coachingslaag, cursuscontext en Buzz Brain Lab. |
+
+Zie de [gedeelde DCC-standaarden](https://github.com/dhrzwakenberg/drone-coding-challenge/blob/main/instructor/DCC-STANDARDS.md) voor terminologie, stijl en ontwikkelafspraken.
+
+Op `main` draait de Studio-basis met het paneel, de editor, waypoints en de simulator. De [integratienotities](docs/INTEGRATION.md) beschrijven de geplande koppeling met het lesmateriaal en Buzz.
 
 ## Starten met simulatie
 
@@ -144,6 +157,7 @@ en het luisteradres, scriptmap, maximale scripttijd en automatisch openen van de
 - **Volledig scherm:** het icoon, de browser bij het inloggen en `start_interface.py` openen het paneel
   in volledig scherm (Chrome/Chromium: F11 om te stoppen; Firefox kioskmodus: Alt+F4 sluit het
   venster). Uitzetten kan op de admin-pagina. De knop ⛶ rechtsboven schakelt volledig scherm.
+
 ### Veiligheid van het paneel
 
 - Gebruik `127.0.0.1`. DCC Studio is bedoeld voor vertrouwde lokale gebruikers. Host- en
@@ -153,14 +167,14 @@ en het luisteradres, scriptmap, maximale scripttijd en automatisch openen van de
 
 ---
 
-# Kamer in kaart brengen (de missie)
+## Kamer in kaart brengen
 
 Eén of meer Crazyflies (met Flow deck v2 en Multi-ranger deck) vliegen zelf door een
 kamer en maken er een plattegrond van. Elke drone vliegt op zijn eigen hoogte en in
 zijn eigen strook van de kamer. Na de vlucht krijg je een kaart, exportbestanden en
 een verslag.
 
-## In 6 stappen
+### In zes stappen
 
 (Op Ubuntu: zie hierboven. Voor Windows gelden de `.bat`-bestanden.)
 
@@ -187,7 +201,7 @@ een verslag.
 
 De resultaten staan in `data/<datum_tijd>/` en onder **Eerdere vluchten** in de interface.
 
-## Wat je krijgt na een vlucht
+### Wat je krijgt na een vlucht
 
 | Bestand | Inhoud |
 |---|---|
@@ -202,7 +216,7 @@ De resultaten staan in `data/<datum_tijd>/` en onder **Eerdere vluchten** in de 
 Onder **Eerdere vluchten** kun je een vlucht opnieuw afspelen op de live kaart (1x, 4x, 10x).
 Kaart en verslag opnieuw maken: `python build_map.py data/<map>`.
 
-## Zoeken en motortest
+### Zoeken en motortest
 
 - **Zoeken:** de Crazyradio zoekt op alle kanalen. Hij vindt alleen drones waarvan hij het
   adres kent, daarom zoekt hij op het standaardadres (E7E7E7E7E7) en op elk adres uit de
@@ -215,7 +229,7 @@ Kaart en verslag opnieuw maken: `python build_map.py data/<map>`.
   is iets mis met de verbinding. Draait een motor niet terwijl hij wel vermogen krijgt,
   controleer dan de stekker van die motor en of de propeller vrij draait.
 
-## Veiligheid
+### Veiligheid tijdens een missie
 
 - **Noodstop** bovenaan (spatiebalk) stopt de missie en laat alle drones landen.
   **Motoren uit** per drone zet de motoren direct uit; de drone valt dan.
@@ -230,7 +244,7 @@ Kaart en verslag opnieuw maken: `python build_map.py data/<map>`.
   handbesturing kun je niet de kamer uit vliegen.
 - **Uitval:** valt een drone uit, dan vliegt de rest door en neemt zijn strook over.
 
-## Zoekpatronen
+### Zoekpatronen
 
 - **Muur volgen:** zoekt een muur en houdt die rechts. Goed voor de omtrek van de kamer.
 - **Raster:** vliegt heen en weer in banen van 50 cm. Snelste dekking in een lege kamer.
@@ -313,10 +327,10 @@ Meldt hij dat cflib niet kan armen: `python -m pip install -U cflib`.
 
 ## Bekende beperkingen
 
-- De Flow deck drift. Na een paar minuten kan de positie tientallen centimeters afwijken.
+- De positiemeting met het Flow deck kan afdrijven. Na een paar minuten kan de positie tientallen centimeters afwijken.
   Houd vluchten kort en zet de drones steeds op dezelfde plek. Met het Lighthouse-systeem
   wordt de kaart veel nauwkeuriger.
-- Vliegt een drone boven een andere, dan meet de Flow deck van de bovenste de onderste als
+- Vliegt een drone boven een andere, dan meet het Flow deck van de bovenste de onderste als
   vloer en verspringt zijn hoogte. De stroken zijn er om dat te voorkomen.
 - Simulatie controleert het softwaregedrag. Fysieke hardware vraagt afzonderlijke
   validatie door de verantwoordelijke begeleider.
