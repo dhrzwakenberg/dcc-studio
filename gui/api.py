@@ -3,7 +3,7 @@ Extra http-routes: scripts, admin, waypoints en de handleiding.
 
   GET  /api/public                  wat de pagina nodig heeft (handleiding-URL en browserinstellingen)
   GET/PUT/DELETE /api/scripts...    scripts lezen, opslaan, verwijderen
-  POST /api/scripts/run | stop      script starten of stoppen
+  POST /api/script-run | script-stop  script starten of stoppen
   /api/admin/...                    inloggen en alle systeeminstellingen (alleen met wachtwoord)
 """
 

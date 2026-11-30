@@ -1,16 +1,40 @@
-# Crazyflie Control Panel
+# DCC Studio
 
-Eén centraal paneel voor de Crazyflie, draaiend op Ubuntu. In de browser (op dezelfde
-computer) bedien je de drones, breng je een kamer in kaart, schrijf je Python-scripts en
-stel je alles in.
+De lokale browserapp voor de Drone Coding Challenge. Bedien Crazyflie-drones, bekijk sensordata,
+verken een kamer en schrijf Python-scripts. Met de simulator kun je op dezelfde manier oefenen
+zonder Crazyradio of drone.
 
-## Installeren en starten op Ubuntu (22.04 of nieuwer)
+## Starten met simulatie
+
+De doelomgeving is Ubuntu 24.04 LTS met Python 3.12 en `pip` in een lokale `.venv`.
+Voer deze opdrachten uit vanuit de hoofdmap van DCC Studio. Python met venv-ondersteuning is vereist.
 
 ```bash
-cd crazyflie_mapping
-./install_ubuntu.sh              # pakketten, .venv, udev-regels voor de Crazyradio
-./start.sh --sim                 # proberen met nepdrones
-./start.sh                       # met echte drones
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+CF_NO_DEFAULT_PASSWORD=1 .venv/bin/python start_interface.py --sim --host 127.0.0.1 --no-browser
+```
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080), tenzij in je lokale instellingen een andere
+poort staat. In Windows PowerShell maak je de omgeving met `py -3.12 -m venv .venv` en gebruik je
+`.\.venv\Scripts\python.exe` voor dezelfde Python-opdrachten. Zet
+`$env:CF_NO_DEFAULT_PASSWORD = "1"` in de PowerShell-sessie voordat je de app start.
+Gebruik Ubuntu voor de cursusuitrol. Op Windows zijn stoppen en noodstop van Python-scripts
+en de afsluitcode van het paneel bekende beperkingen.
+
+Na installatie werken de lokale app, simulator en editor offline. Het online handleidingpaneel
+en het ophalen van updates hebben internet nodig. Voor een offline installatie gebruik je een
+voorbereide wheelmap voor het juiste besturingssysteem en Python 3.12 met
+`python -m pip install --no-index --find-links <wheelmap> -r requirements.txt`.
+
+## Installeren op cursuslaptops
+
+De optionele Ubuntu-installer gebruikt sudo voor systeempakketten, udev en bij `--service` ook
+systemd en polkit. De desktopstarter en service starten standaard in hardwaremodus.
+
+```bash
+./install_ubuntu.sh
 ```
 
 Open daarna **http://localhost:8080**. Na de eerste installatie één keer uit- en inloggen
@@ -26,10 +50,10 @@ journalctl -u crazyflie-panel -f          # logboek
 sudo systemctl restart crazyflie-panel    # na het wijzigen van poort of luisteradres
 ```
 
-**Admin-wachtwoord:** zolang je niets instelt, geldt op elke laptop het standaardwachtwoord dat Bas heeft
-gekozen (in de code staat alleen de hash). Wijzigen kan op de admin-pagina onder Wachtwoord wijzigen;
-dat geldt dan alleen op die laptop. Een bestand `deploy/admin_preset.json` (zie hieronder) gaat voor
-het standaardwachtwoord.
+**Admin-wachtwoord.** De geïmporteerde versie heeft een gedeeld standaardwachtwoord. Stel vóór
+ingebruikname een eigen wachtwoord of lokaal beheerd preset in. Met `CF_NO_DEFAULT_PASSWORD=1`
+en zonder bestaand wachtwoord biedt `/admin` het instelformulier. Een preset met wachtwoordhash
+heeft voorrang op een lokaal wachtwoord. Houd `admin.json` en `deploy/admin_preset.json` lokaal.
 
 **Voor meerdere laptops met een eigen gedeeld wachtwoord:**
 
@@ -43,7 +67,7 @@ zoals `"manual_url"`, gelden als standaardwaarde op elke laptop.
 
 Wat de installatie met `--service` regelt:
 - het paneel start bij het opstarten van de laptop, en de browser opent bij het inloggen;
-- een icoon **Crazyflie Control** op het bureaublad en in het programmamenu start het paneel
+- een icoon **DCC Studio** op het bureaublad en in het programmamenu start het paneel
   (of opent het, als het al draait);
 - afsluiten kan alleen via **Admin → Paneel afsluiten** (de drones moeten dan op de grond staan).
   Gewone gebruikers mogen de service wel starten maar niet stoppen. Iemand met sudo-rechten
@@ -51,20 +75,14 @@ Wat de installatie met `--service` regelt:
 
 ### Updaten van alle laptops (git)
 
-De software staat in een git-repository. Op elke laptop:
+Gebruik `./update.sh` vanuit een schone `main` van de goedgekeurde DCC Studio-repository met
+`origin` en een bestaande `.venv`. Het script werkt alleen via een fast-forward bij, installeert
+de Python-afhankelijkheden en herstart zo nodig de service met sudo. Voer dit uit wanneer alle
+drones zijn geland en scripts zijn gestopt. `upstream` verwijst naar de oorspronkelijke bron.
 
-```bash
-git clone <adres-van-de-repository> crazyflie_mapping
-cd crazyflie_mapping
-./install_ubuntu.sh --service
-```
-Later updaten gaat met `./update.sh`: het haalt de nieuwste versie op, werkt de Python-pakketten
-bij en herstart het paneel (dat vraagt om sudo en mag niet tijdens een vlucht). Per laptop blijven
-`settings.json`, `admin.json`, `data/`, `cache/` en eigen scripts (alles in `scripts/` dat niet met een
-cijfer begint) lokaal en worden niet overschreven.
-
-`deploy/admin_preset.json` (het gedeelde wachtwoord als hash) staat in `.gitignore`. Zet de repository
-op GitHub op **privé** als je het bestand toch via git wilt verspreiden, en haal dan die regel weg.
+**Schoon starten.** Op Linux kan een nieuwe laptopboot instellingen, vluchten, waypoints, cache
+en eigen scripts wissen. Deze instelling staat standaard aan. Zet **Schoon starten na opstarten
+laptop** in Admin uit op ontwikkelmachines waar je gegevens wilt bewaren.
 
 Test of de Crazyradio gezien wordt: `lsusb | grep -i 1915` (moet een regel geven).
 
@@ -74,7 +92,8 @@ Test of de Crazyradio gezien wordt: `lsusb | grep -i 1915` (moet een regel geven
 |---|---|
 | Besturing, kaart, sensoren, decks, motortest, missie | tab **Panel** |
 | Python-editor met console en noodstop | tab **Scripts** |
-| Handleiding op GitHub | knop **Handleiding** bovenin |
+| Waypoints bewerken | tab **Waypoints** |
+| Online handleiding | knop **Handleiding** bovenin |
 | Systeeminstellingen, wachtwoord, radio-adressen | knop **Admin** (`/admin`) |
 
 ### Scripts schrijven en uitvoeren
@@ -89,18 +108,17 @@ Kies in de tab **Scripts** een bestand of maak er een met **Nieuw**. `Ctrl+S` sl
 - De Crazyradio kan maar door één programma tegelijk gebruikt worden. Is een drone verbonden
   met het paneel, dan vraagt het paneel eerst of die verbinding dicht mag. Een drone die vliegt
   houdt het script tegen.
-- **Noodstop** (in de console, bovenin, of de spatiebalk) stopt het script direct, laat het
-  paneel alle drones landen en stuurt daarna een stopcommando naar elke drone. De drone stopt
-  ook zelf als er geen commando's meer binnenkomen.
+- **Noodstop** (in de console, bovenin, of de spatiebalk) vraagt het paneel de missie en de
+  handbesturing te beëindigen. Op Ubuntu beëindigt het paneel ook het scriptproces en probeert
+  het na een lopend hardwarescript de drones een stopcommando te sturen.
 - In simulatie (`--sim`) werken scripts die een echte drone nodig hebben niet. De voorbeelden
   melden dat netjes.
 
 ### Admin
 
-De eerste keer vraagt `/admin` om een wachtwoord te kiezen (minstens 8 tekens). Het wordt
-alleen als hash (scrypt) bewaard in `admin.json`. Na 5 foute pogingen is inloggen een minuut
-geblokkeerd. Je vergeet het wachtwoord? Stop het paneel, verwijder `admin.json` en kies een nieuw
-wachtwoord (de overige admin-instellingen zijn dan ook weer standaard).
+Als er nog geen wachtwoord geldt, vraagt `/admin` om er een te kiezen van minstens 8 tekens.
+Een lokaal wachtwoord wordt als scrypt-hash bewaard in `admin.json`. Na 5 foute pogingen is
+inloggen een minuut geblokkeerd.
 
 Instelbaar: handleiding-URL, radio-adres per drone (radio, kanaal, snelheid, adres), poort
 en het luisteradres, scriptmap, maximale scripttijd en automatisch openen van de browser.
@@ -128,11 +146,10 @@ en het luisteradres, scriptmap, maximale scripttijd en automatisch openen van de
   venster). Uitzetten kan op de admin-pagina. De knop ⛶ rechtsboven schakelt volledig scherm.
 ### Veiligheid van het paneel
 
-- Standaard luistert het paneel alleen op `127.0.0.1`. Andere websites in je browser kunnen het
-  niet bedienen: aanvragen met een vreemde `Origin` of `Host` worden geweigerd.
-- Wil je erbij vanaf een andere computer, zet dan op de admin-pagina het luisteradres op
-  `0.0.0.0` en herstart. Iedereen met toegang kan dan scripts uitvoeren op deze computer
-  en de drones bedienen, dus doe dat alleen op een vertrouwd netwerk.
+- Gebruik `127.0.0.1`. DCC Studio is bedoeld voor vertrouwde lokale gebruikers. Host- en
+  Origin-controles beperken toegang vanuit andere websites. Het admin-wachtwoord beschermt
+  alleen beheertaken. Besturing en uitvoering van Python-scripts zijn bereikbaar voor clients die
+  de app mogen benaderen. Scripts draaien met de rechten van het DCC Studio-proces.
 
 ---
 
@@ -147,7 +164,7 @@ een verslag.
 
 (Op Ubuntu: zie hierboven. Voor Windows gelden de `.bat`-bestanden.)
 
-1. **Installeren.** Installeer Python 3.10 of nieuwer. Op Windows heeft de Crazyradio
+1. **Installeren.** Gebruik Python 3.12. Op Windows heeft de Crazyradio
    een USB-driver nodig: installeer die één keer met Zadig (zie de Bitcraze-handleiding
    "Crazyradio on Windows").
 2. **Proberen zonder drones.** Dubbelklik `start_simulatie.bat`. De eerste keer worden de
@@ -240,60 +257,12 @@ python simulate.py             snelle simulatie (een paar seconden)
 python simulate.py --fail A:30 drone A valt na 30 s uit
 python zoek_en_test.py         zoeken, verbinden en motortest (of zoek_en_test.bat)
 python test_sensors.py A       sensoren van A uitlezen zonder te vliegen (of test_sensoren.bat)
-python test_alles.py           alle tests, ongeveer een minuut
+python test_alles.py           test instellingen, veiligheid, simulatie en exports
 ```
 
-## Mapstructuur
+## Ontwikkelen
 
-```
-crazyflie_mapping/
-├── start.bat, start_simulatie.bat, zoek_en_test.bat, test_sensoren.bat   dubbelklikken
-├── install_ubuntu.sh    installatie op Ubuntu (--service voor systemd), start.sh start het panel
-├── deploy/              udev-regels voor de Crazyradio en het sjabloon van de systemd-service
-├── settings.json        jouw instellingen (wordt gemaakt bij Opslaan)
-├── admin.json           admin-instellingen en de wachtwoordhash (alleen leesbaar voor jou)
-├── scripts/             jouw Python-scripts uit de tab Scripts
-├── cf_script.py         hulpje voor scripts (radio-adressen uit de instellingen)
-├── test_panel.py        tests van scripts, admin en waypoints
-├── config.py            standaardwaarden en controle van de instellingen
-├── start_interface.py   interface starten
-├── main.py              missie zonder interface
-├── zoek_en_test.py      zoeken, verbinden en motortest zonder interface
-├── simulate.py          snelle simulatie
-├── build_map.py         kaart, export en verslag van een vlucht
-├── test_alles.py        tests
-├── core/                de logica, los van de drone
-│   ├── safety.py        veiligheidsregels: kamer, strook, afstand, accu, tijd
-│   ├── explorer.py      zoekpatronen
-│   ├── flight.py        opstijgen, verkennen, landen
-│   ├── commander.py     het enige punt waar de vlucht de drone aanstuurt
-│   ├── mapping.py       kaart (occupancy grid) en dekking
-│   ├── export.py        CSV en PLY
-│   ├── report.py        verslag.md
-│   ├── plotting.py      kaart.png
-│   ├── data_logger.py   CSV, logboek en info.json
-│   ├── drone_state.py   gedeelde toestand van de drones
-│   ├── sensors.py       hulpfuncties voor de sensoren
-│   ├── errors.py        foutmeldingen in gewone taal
-│   └── decks.py         welke decks er zijn en hoe je ze test
-├── drivers/             de verbinding met de drone
-│   ├── crazyflie.py     echte Crazyflie via de Crazyradio
-│   ├── sim.py           nepdrone (A: buzzer, B: LED-ring, nieuwe drone: AI-deck zonder Flow)
-│   ├── sim_aideck.py    nep-AI-deck camera
-│   └── sim_world.py     nepkamer
-├── gui/                 interface-server
-│   ├── hub.py           drones, missie en logboek bij elkaar
-│   ├── drone_link.py    één drone: verbinden, controle, handbesturing, parameters
-│   ├── mission.py       de missie van begin tot eind
-│   ├── aideck.py        camerabeeld van het AI-deck via wifi
-│   └── server.py        webserver en websocket
-└── web/                 de pagina in de browser
-```
-
-**Ander type drone of sensor aansluiten:** schrijf een nieuw bestand in `drivers/` met een
-functie `open_link()` (zie de uitleg bovenin `drivers/crazyflie.py`) en kies het in
-`drivers/__init__.py`. Een ander zoekpatroon: voeg een klasse toe in `core/explorer.py`.
-De rest blijft hetzelfde.
+Zie [ARCHITECTURE.md](ARCHITECTURE.md) voor de modules en gegevensstroom, [CONTRIBUTING.md](CONTRIBUTING.md) voor de werkwijze en simulatietests, en [docs/INITIAL_REVIEW.md](docs/INITIAL_REVIEW.md) voor de bevindingen en backlog. De [integratienotities](docs/INTEGRATION.md) beschrijven de grenzen tussen de vier DCC-onderdelen.
 
 ## Andere drones en decks testen
 
@@ -349,7 +318,7 @@ Meldt hij dat cflib niet kan armen: `python -m pip install -U cflib`.
   wordt de kaart veel nauwkeuriger.
 - Vliegt een drone boven een andere, dan meet de Flow deck van de bovenste de onderste als
   vloer en verspringt zijn hoogte. De stroken zijn er om dat te voorkomen.
-- Alles is getest in simulatie. Bij de eerste echte vlucht: begin met één drone en een
-  korte vliegtijd (30 s), en houd de noodstop onder je vinger.
+- Simulatie controleert het softwaregedrag. Fysieke hardware vraagt afzonderlijke
+  validatie door de verantwoordelijke begeleider.
 - Kantelt de neus in het 3D-model de verkeerde kant op, zet dan `PITCH_SIGN` bovenaan
   `web/drone3d.js` op -1.
