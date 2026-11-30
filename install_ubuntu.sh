@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installatie op Ubuntu 22.04 of nieuwer.
+# Doelomgeving: Ubuntu 24.04 LTS met Python 3.12.
 #
 #   ./install_ubuntu.sh              pakketten, Python-omgeving en udev-regels (voor de Crazyradio)
 #   ./install_ubuntu.sh --service    daarnaast een systemd-service die het panel bij het opstarten start
@@ -40,7 +40,7 @@ if ! id -nG "$USER" | tr ' ' '\n' | grep -qx plugdev; then
 fi
 
 echo "==> 4/5 Controle"
-"$APP/.venv/bin/python" -c "import aiohttp, numpy, matplotlib, cflib; print('Python-pakketten: ok')"
+"$APP/.venv/bin/python" -c "import aiohttp, numpy, matplotlib, PIL, cflib; print('Python-pakketten: ok')"
 
 echo "==> 5/5 Icoon en automatisch openen bij het inloggen"
 PY="$APP/.venv/bin/python"

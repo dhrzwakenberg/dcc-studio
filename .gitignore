@@ -8,6 +8,7 @@ data/
 cache/
 _to_delete/
 .cf_test/
+.last_boot
 
 # Eigen scripts blijven lokaal; alleen de voorbeelden (beginnen met een cijfer) worden gedeeld
 scripts/*

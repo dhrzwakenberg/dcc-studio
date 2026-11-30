@@ -16,7 +16,7 @@ import launcher
 
 
 def missing_packages(sim):
-    needed = ["aiohttp", "numpy", "matplotlib"] + ([] if sim else ["cflib"])
+    needed = ["aiohttp", "numpy", "matplotlib", "PIL"] + ([] if sim else ["cflib"])
     return [p for p in needed if importlib.util.find_spec(p) is None]
 
 
