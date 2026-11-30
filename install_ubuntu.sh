@@ -82,5 +82,5 @@ echo "Klaar. Steek de Crazyradio in een USB-poort (haal hem er eerst uit en stee
 if [ "${NEWGROUP:-0}" = "1" ]; then
     echo "Je bent toegevoegd aan de groep plugdev: log één keer uit en weer in, anders heeft je sessie nog geen USB-toegang."
 fi
-echo "Starten: dubbelklik op het icoon \"Crazyflie Control\" (of ./start.sh --sim om zonder drones te proberen)."
+echo "Starten: dubbelklik op het icoon \"DCC Studio\" (of ./start.sh --sim om zonder drones te proberen)."
 echo "Het paneel staat op http://localhost:8080"

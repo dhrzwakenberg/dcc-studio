@@ -34,7 +34,7 @@ def _default_browser():
         return ""
 
 
-def _fullscreen_with_wmctrl(title="Crazyflie", seconds=25):
+def _fullscreen_with_wmctrl(title="DCC Studio", seconds=25):
     """Wacht tot het venster er is en zet het in volledig scherm."""
     end = time.time() + seconds
     while time.time() < end:
@@ -49,7 +49,7 @@ def _fullscreen_with_wmctrl(title="Crazyflie", seconds=25):
             _log(f"wmctrl fout: {e}")
             return
         time.sleep(0.5)
-    _log("wmctrl: geen venster met 'Crazyflie' in de titel gevonden")
+    _log(f"wmctrl: geen venster met '{title}' in de titel gevonden")
 
 
 def open_browser(url, fullscreen=True):
