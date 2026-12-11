@@ -1,5 +1,0 @@
-* text=auto eol=lf
-*.bat text eol=crlf
-*.sh text eol=lf
-*.png binary
-*.js linguist-vendored=false
